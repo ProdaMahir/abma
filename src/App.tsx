@@ -1,5 +1,6 @@
 import { SiteNav } from "@/components/site-nav";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import Hakkimizda from "./pages/Hakkimizda";
 import Dersler from "./pages/Dersler";
@@ -25,6 +26,7 @@ import Dj from "./pages/Dj";
 export default function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="min-h-screen bg-background overflow-x-hidden">
         <SiteNav />
         <Routes>

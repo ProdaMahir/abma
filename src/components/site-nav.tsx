@@ -57,7 +57,7 @@ export function SiteNav() {
             href="#iletisim"
             className="inline-block border border-gold/60 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold transition-colors duration-300 hover:bg-gold hover:text-navy-deep"
           >
-            Kayıt Ol
+            Dersler Hakkında Bilgi Al
           </a>
         </div>
 
@@ -99,7 +99,7 @@ export function SiteNav() {
                 onClick={() => setOpen(false)}
                 className="mt-4 mb-2 inline-block bg-gold px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-navy-deep"
               >
-                Kayıt Ol
+                Dersler Hakkında Bilgi Al
               </a>
             </li>
           </ul>

@@ -54,13 +54,13 @@ export default function Home() {
               href="#iletisim"
               className="bg-gold px-9 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft sm:w-auto"
             >
-              Ücretsiz Ön Görüşme
+              Ön Görüşme Talebi
             </a>
             <a
               href="#iletisim"
               className="border border-primary-foreground/40 px-9 py-4 text-center text-sm uppercase tracking-[0.16em] transition-colors duration-300 hover:border-gold hover:text-gold sm:w-auto"
             >
-              Kayıt Ol
+              Dersler Hakkında Bilgi Al
             </a>
           </div>
         </div>

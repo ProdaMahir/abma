@@ -24,7 +24,7 @@ export default function Home() {
     <div className="bg-background text-foreground">
       <section
         id="anasayfa"
-        className="relative -mt-20 flex min-h-[60vh] md:min-h-[70vh] items-center overflow-hidden bg-navy-deep pt-20"
+        className="relative -mt-20 flex min-h-[60vh] md:min-h-[50vh] md:min-h-[60vh] md:min-h-[50vh] items-center overflow-hidden bg-navy-deep pt-20"
       >
         <img
           src={heroPiano}

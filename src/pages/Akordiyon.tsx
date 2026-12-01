@@ -6,7 +6,7 @@ export default function Akordiyon() {
     <div className="min-h-screen bg-white">
       <SiteNav />
       {/* Hero Bölümü */}
-      <div className="relative -mt-20 flex min-h-[50vh] w-full flex-col items-center justify-center overflow-hidden pt-20">
+      <div className="relative -mt-20 flex min-h-[60vh] md:min-h-[50vh] w-full flex-col items-center justify-center overflow-hidden pt-20">
         {/* 1. KATMAN: Gerçek, net anlaşılan klasik Akordiyon Görseli */}
         <img 
           src="https://images.unsplash.com/photo-1563485572084-eb7405aa3b5a?q=80&w=2070&auto=format&fit=crop" 

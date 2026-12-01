@@ -112,7 +112,7 @@ export default function Home() {
               { title: "Müzik Stüdyosu", img: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop" },
               { title: "Piyano Tuşları", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=2070&auto=format&fit=crop" },
               { title: "Akustik Gitar", img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop" },
-              { title: "Keman Performansı", img: "https://images.unsplash.com/photo-1460036521480-a5bb373d5ce4?q=80&w=2070&auto=format&fit=crop" },
+              { title: "Keman Performansı", img: "/keman-galeri.jpg" },
             ].map((item, idx) => (
               <div key={idx} className="overflow-hidden rounded-xl border border-border group relative h-72 shadow-md">
                 <img

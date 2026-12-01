@@ -34,13 +34,13 @@ export default function Home() {
         id="anasayfa"
         className="relative -mt-20 flex min-h-[100svh] md:min-h-screen w-full flex-col justify-center overflow-hidden bg-navy-deep pt-20"
       >
-        <img
-          src={heroPiano}
-          alt="Karanlık bir stüdyoda, altın rengi bir spot ışığının aydınlattığı kuyruklu piyano"
+        <img 
+          src="/home-keman.jpg" 
+          alt="Ana Sayfa Keman" 
           width={1536}
           height={1024}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[72%_center]"
+          className="absolute inset-0 z-0 h-full w-full object-cover" 
         />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="absolute inset-0 bg-navy-deep/60 md:bg-transparent" />

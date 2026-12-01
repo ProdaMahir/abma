@@ -1,22 +1,30 @@
 import heroPiano from "../assets/hero-piano.jpg";
 import { Testimonials } from "../components/testimonials";
 import { ContactSection } from "../components/contact-section";
+import { Link } from "react-router-dom";
 
 const programs = [
-  { n: "01", t: "Piyano", d: "Klasikten caza, sağlam teknik ve müzikal ifade." },
-  { n: "02", t: "Keman", d: "Zengin anlatım gücüyle yaylı ailesinin en tiz sesi." },
-  { n: "03", t: "Gitar", d: "Klasik, akustik ve elektro gitarda kişisel yol haritası." },
-  { n: "04", t: "Trombon", d: "Bakır nefeslilerin gür ve dramatik sesi." },
-  { n: "05", t: "Klarnet", d: "Yumuşak ve koyu tınısıyla müzikal derinlik." },
-  { n: "06", t: "Saksafon", d: "Cazdan popa, saksafonun büyüleyici sesi." },
-  { n: "08", t: "DJ Eğitimi", d: "Modern prodüksiyon ve DJ'lik teknikleri." },
+  { n: "01", t: "Piyano", d: "Klasikten caza, sağlam teknik ve müzikal ifade.", path: "/dersler/piyano", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=800&auto=format&fit=crop" },
+  { n: "02", t: "Keman", d: "Zengin anlatım gücüyle yaylı ailesinin en tiz sesi.", path: "/dersler/keman", img: "https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?q=80&w=800&auto=format&fit=crop" },
+  { n: "03", t: "Gitar", d: "Klasik, akustik ve elektro gitarda kişisel yol haritası.", path: "/dersler/gitar", img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop" },
+  { n: "04", t: "Trombon", d: "Bakır nefeslilerin gür ve dramatik sesi.", path: "/dersler/trombon", img: "https://images.unsplash.com/photo-1516280440502-65f536af50f6?q=80&w=800&auto=format&fit=crop" },
+  { n: "05", t: "Klarnet", d: "Yumuşak ve koyu tınısıyla müzikal derinlik.", path: "/dersler/klarnet", img: "https://images.unsplash.com/photo-1595069906974-f9ae70c64eb7?q=80&w=800&auto=format&fit=crop" },
+  { n: "06", t: "Saksafon", d: "Cazdan popa, saksafonun büyüleyici sesi.", path: "/dersler/saksafon", img: "https://images.unsplash.com/photo-1522881450255-70fff49af6f0?q=80&w=800&auto=format&fit=crop" },
+  { n: "07", t: "DJ Eğitimi", d: "Modern prodüksiyon ve DJ'lik teknikleri.", path: "/dersler/dj", img: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=800&auto=format&fit=crop" },
+];
+
+const featuredGallery = [
+  { title: "Piyano Çalışma Odası", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1200&auto=format&fit=crop", cat: "Enstrüman" },
+  { title: "Akademide Konser ve Dinleti", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop", cat: "Sahne" },
+  { title: "Keman Eğitimi Pratiği", img: "https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?q=80&w=1200&auto=format&fit=crop", cat: "Yaylılar" },
+  { title: "DJ ve Prodüksiyon Stüdyosu", img: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=1200&auto=format&fit=crop", cat: "Modern" },
 ];
 
 const teachers = [
-  { i: "HK", n: "Handan Karaman", r: "Keman & Piyano", b: "Marmara Üniversitesi Güzel Sanatlar mezunu, pedagojik formasyonlu uzman eğitmen." },
-  { i: "MA", n: "Mert Altın", r: "DJ & Müzik Prodüksiyon", b: "İstanbul ve Bodrum'un önde gelen mekanlarında resident DJ deneyimi." },
-  { i: "NO", n: "Nihan İnan Oral", r: "Şan & Vokal", b: "Nazım Hikmet Korosu Genel Direktörü, profesyonel opera sanatçısı." },
-  { i: "SK", n: "Süzan Kızıklıoğlu", r: "Şan & Ses Eğitimi", b: "İstanbul Devlet Operası sanatçısı, konservatuvar deneyimli uzman." },
+  { i: "HK", n: "Handan Karaman", r: "Keman & Piyano", b: "Marmara Üniversitesi Güzel Sanatlar mezunu, pedagojik formasyonlu uzman eğitmen.", path: "/egitmenler/handan-karaman", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" },
+  { i: "MA", n: "Mert Altın", r: "DJ & Müzik Prodüksiyon", b: "İstanbul ve Bodrum'un önde gelen mekanlarında resident DJ deneyimi.", path: "/egitmenler/mert-altin", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" },
+  { i: "NO", n: "Nihan İnan Oral", r: "Şan & Vokal", b: "Nazım Hikmet Korosu Genel Direktörü, profesyonel opera sanatçısı.", path: "/egitmenler/nihan-inan-oral", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" },
+  { i: "SK", n: "Süzan Kızıklıoğlu", r: "Şan & Ses Eğitimi", b: "İstanbul Devlet Operası sanatçısı, konservatuvar deneyimli uzman.", path: "/egitmenler/suzan-kiziklioglu", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" },
 ];
 
 export default function Home() {

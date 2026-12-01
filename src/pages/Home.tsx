@@ -100,6 +100,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 1. GALERİ ÖNİZLEME */}
+      <section className="bg-secondary/30 py-20 border-y border-border">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <p className="eyebrow text-gold">Atmosferimiz</p>
+            <h2 className="mt-2 text-3xl md:text-4xl font-serif">Akademimizden Kareler</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { title: "Müzik Stüdyosu", img: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop" },
+              { title: "Piyano Tuşları", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=2070&auto=format&fit=crop" },
+              { title: "Akustik Gitar", img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop" },
+              { title: "Keman Performansı", img: "https://images.unsplash.com/photo-1460036521480-a5bb373d5ce4?q=80&w=2070&auto=format&fit=crop" },
+            ].map((item, idx) => (
+              <div key={idx} className="overflow-hidden rounded-xl border border-border group relative h-72 shadow-md">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                  <span className="text-primary-foreground font-serif text-lg">{item.title}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
       <section id="derslerimiz" className="bg-primary py-28 text-primary-foreground">
         <div className="mx-auto max-w-6xl px-6">
           <p className="eyebrow">Derslerimiz</p>

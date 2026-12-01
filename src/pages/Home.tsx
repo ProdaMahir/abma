@@ -32,7 +32,7 @@ export default function Home() {
     <div className="bg-background text-foreground">
       <section
         id="anasayfa"
-        className="relative -mt-20 flex min-h-[60vh] md:min-h-[50vh] md:min-h-[60vh] md:min-h-[50vh] items-center overflow-hidden bg-navy-deep pt-20"
+        className="relative -mt-20 flex min-h-[100svh] md:min-h-screen w-full flex-col justify-center overflow-hidden bg-navy-deep pt-20"
       >
         <img
           src={heroPiano}
@@ -48,7 +48,7 @@ export default function Home() {
 
         <div className="relative mx-auto w-full max-w-6xl px-6 py-16 text-primary-foreground md:py-24">
           <p className="eyebrow">A.B. Müzik Akademisi · Sanatın Merkezi</p>
-          <h1 className="mt-6 max-w-3xl text-3xl md:text-5xl lg:text-7xl leading-[1.06]">
+          <h1 className="mt-6 max-w-4xl text-4xl md:text-7xl lg:text-8xl leading-[1.06]">
             Müziğin <em className="text-gold">Akademik Yolculuğu</em>
             <br />
             Bizimle Başlıyor

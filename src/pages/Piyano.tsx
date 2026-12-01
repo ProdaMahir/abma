@@ -19,7 +19,7 @@ export default function Piyano() {
         
         {/* Yazılar */}
         <div className="relative z-10 flex flex-col items-center text-center px-6">
-          <h1 className="text-5xl md:text-7xl font-serif text-white">Piyano</h1>
+          <h1 className="text-3xl md:text-5xl lg:text-7xl font-serif text-white">Piyano</h1>
         </div>
       </section>
 

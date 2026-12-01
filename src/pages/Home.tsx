@@ -24,7 +24,7 @@ export default function Home() {
     <div className="bg-background text-foreground">
       <section
         id="anasayfa"
-        className="relative -mt-20 flex min-h-[100svh] items-center overflow-hidden bg-navy-deep pt-20"
+        className="relative -mt-20 flex min-h-[60vh] md:min-h-[70vh] items-center overflow-hidden bg-navy-deep pt-20"
       >
         <img
           src={heroPiano}
@@ -40,7 +40,7 @@ export default function Home() {
 
         <div className="relative mx-auto w-full max-w-6xl px-6 py-16 text-primary-foreground md:py-24">
           <p className="eyebrow">A.B. Müzik Akademisi · Sanatın Merkezi</p>
-          <h1 className="mt-6 max-w-3xl text-5xl leading-[1.06] md:text-7xl">
+          <h1 className="mt-6 max-w-3xl text-3xl md:text-5xl lg:text-7xl leading-[1.06]">
             Müziğin <em className="text-gold">Akademik Yolculuğu</em>
             <br />
             Bizimle Başlıyor
@@ -54,7 +54,7 @@ export default function Home() {
               href="#iletisim"
               className="bg-gold px-9 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft sm:w-auto"
             >
-              Ücretsiz Deneme Dersi
+              Ücretsiz Ön Görüşme
             </a>
             <a
               href="#iletisim"
@@ -69,7 +69,7 @@ export default function Home() {
       <section id="hakkimizda" className="mx-auto grid max-w-6xl gap-16 px-6 py-28 md:grid-cols-2">
         <div>
           <p className="eyebrow">Felsefemiz</p>
-          <h2 className="mt-4 text-4xl md:text-5xl">Her nota, bir hikâyenin başlangıcıdır.</h2>
+          <h2 className="mt-4 text-3xl md:text-5xl lg:text-7xl">Her nota, bir hikâyenin başlangıcıdır.</h2>
         </div>
         <div className="space-y-6 text-muted-foreground">
           <p>
@@ -95,7 +95,7 @@ export default function Home() {
       <section id="derslerimiz" className="bg-primary py-28 text-primary-foreground">
         <div className="mx-auto max-w-6xl px-6">
           <p className="eyebrow">Derslerimiz</p>
-          <h2 className="mt-4 text-4xl md:text-5xl">Size uygun enstrümanı seçin.</h2>
+          <h2 className="mt-4 text-3xl md:text-5xl lg:text-7xl">Size uygun enstrümanı seçin.</h2>
           <div className="mt-16 grid gap-px bg-primary-foreground/10 md:grid-cols-3">
             {programs.map((p) => (
               <div key={p.n} className="group bg-primary p-10 transition-colors hover:bg-navy-deep">
@@ -110,7 +110,7 @@ export default function Home() {
 
       <section id="egitmenlerimiz" className="mx-auto max-w-6xl px-6 py-28">
         <p className="eyebrow">Eğitmenlerimiz</p>
-        <h2 className="mt-4 max-w-2xl text-4xl md:text-5xl">
+        <h2 className="mt-4 max-w-2xl text-3xl md:text-5xl lg:text-7xl">
           Sahne deneyimini pedagojiyle buluşturan bir ekip.
         </h2>
         <div className="mt-16 grid gap-px border border-border bg-border md:grid-cols-2">

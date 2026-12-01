@@ -18,7 +18,7 @@ export default function Flut() {
         <div className="absolute inset-0 bg-black/60 z-0"></div>
         <div className="relative z-10 flex flex-col items-center text-center px-6">
           <span className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Derslerimiz</span>
-          <h1 className="font-serif text-5xl text-white md:text-7xl">Flüt</h1>
+          <h1 className="font-serif text-3xl md:text-5xl lg:text-7xl text-white">Flüt</h1>
         </div>
       </div>
 

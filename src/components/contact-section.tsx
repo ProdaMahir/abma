@@ -51,7 +51,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-6xl px-6">
         <p className="eyebrow">İletişim</p>
         <h2 className="mt-4 text-4xl md:text-5xl">İlk dersiniz bizden.</h2>
-        <p className="mt-4 text-muted-foreground">Ücretsiz deneme dersi için formu doldurun, sizi arayalım.</p>
+        <p className="mt-4 text-muted-foreground">Ücretsiz ön görüşme için formu doldurun, sizi arayalım.</p>
 
         <div className="mt-14 grid gap-14 md:grid-cols-2">
           <form onSubmit={submit} noValidate className="space-y-6">

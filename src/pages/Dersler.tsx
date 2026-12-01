@@ -33,7 +33,7 @@ export default function Dersler() {
         <div className="absolute inset-0 bg-navy-deep/70" />
         <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
           <p className="eyebrow text-gold">Müzik Akademisi</p>
-          <h1 className="mt-6 text-5xl text-primary-foreground md:text-7xl">Derslerimiz</h1>
+          <h1 className="mt-6 text-3xl md:text-5xl lg:text-7xl text-primary-foreground">Derslerimiz</h1>
         </div>
       </section>
 

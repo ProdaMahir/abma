@@ -18,7 +18,7 @@ export default function Trombon() {
         {/* 3. KATMAN: Yazı İçeriği */}
         <div className="relative z-20 flex flex-col items-center text-center px-6">
           <span className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Derslerimiz</span>
-          <h1 className="font-serif text-5xl text-white md:text-7xl">Trombon</h1>
+          <h1 className="font-serif text-3xl md:text-5xl lg:text-7xl text-white">Trombon</h1>
         </div>
       </div>
 

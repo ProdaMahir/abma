@@ -22,7 +22,7 @@ export default function Iletisim() {
   {/* Yazı İçeriği */}
   <div className="relative z-10 flex flex-col items-center text-center px-6">
     <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Bizimle İletişime Geçin</p>
-    <h1 className="font-serif text-5xl text-white md:text-7xl">İletişim</h1>
+    <h1 className="font-serif text-3xl md:text-3xl md:text-5xl lg:text-7xl lg:text-7xl text-white md:text-7xl">İletişim</h1>
   </div>
 </section>
 

@@ -2,22 +2,44 @@ import heroPiano from "../assets/hero-piano.jpg";
 import { Testimonials } from "../components/testimonials";
 import { ContactSection } from "../components/contact-section";
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 
-const programs = [
-  { n: "01", t: "Piyano", d: "Klasikten caza, sağlam teknik ve müzikal ifade.", path: "/dersler/piyano", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=800&auto=format&fit=crop" },
-  { n: "02", t: "Keman", d: "Zengin anlatım gücüyle yaylı ailesinin en tiz sesi.", path: "/dersler/keman", img: "https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?q=80&w=800&auto=format&fit=crop" },
-  { n: "03", t: "Gitar", d: "Klasik, akustik ve elektro gitarda kişisel yol haritası.", path: "/dersler/gitar", img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop" },
-  { n: "04", t: "Trombon", d: "Bakır nefeslilerin gür ve dramatik sesi.", path: "/dersler/trombon", img: "https://images.unsplash.com/photo-1516280440502-65f536af50f6?q=80&w=800&auto=format&fit=crop" },
-  { n: "05", t: "Klarnet", d: "Yumuşak ve koyu tınısıyla müzikal derinlik.", path: "/dersler/klarnet", img: "https://images.unsplash.com/photo-1595069906974-f9ae70c64eb7?q=80&w=800&auto=format&fit=crop" },
-  { n: "06", t: "Saksafon", d: "Cazdan popa, saksafonun büyüleyici sesi.", path: "/dersler/saksafon", img: "https://images.unsplash.com/photo-1522881450255-70fff49af6f0?q=80&w=800&auto=format&fit=crop" },
-  { n: "07", t: "DJ Eğitimi", d: "Modern prodüksiyon ve DJ'lik teknikleri.", path: "/dersler/dj", img: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=800&auto=format&fit=crop" },
-];
-
-const featuredGallery = [
-  { title: "Piyano Çalışma Odası", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=1200&auto=format&fit=crop", cat: "Enstrüman" },
-  { title: "Akademide Konser ve Dinleti", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop", cat: "Sahne" },
-  { title: "Keman Eğitimi Pratiği", img: "https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?q=80&w=1200&auto=format&fit=crop", cat: "Yaylılar" },
-  { title: "DJ ve Prodüksiyon Stüdyosu", img: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=1200&auto=format&fit=crop", cat: "Modern" },
+const branches = [
+  {
+    title: "Klasik Bale",
+    subtitle: "Zarafetin ve disiplinin temeli",
+    path: "/dersler/bale",
+    img: "/bale.jpg",
+    span: "col-span-1 md:col-span-1 md:row-span-2",
+  },
+  {
+    title: "Yetişkin Bale",
+    subtitle: "Her yaşta bedeninizi ve ruhunuzu esnetin",
+    path: "/dersler/yetiskin-bale",
+    img: "/yetiskin-bale.jpg",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Müzik",
+    subtitle: "Enstrüman ve vokal eğitimleri",
+    path: "/dersler/piyano",
+    img: "/muzik.jpg",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Modern Dans & K-Pop",
+    subtitle: "Ritim ve enerjinin buluşma noktası",
+    path: "/dersler/dans",
+    img: "/dans.jpg",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Kurumsal Atölyeler",
+    subtitle: "Sanatla güçlenen ekipler",
+    path: "/dersler/kurumsal",
+    img: "/kurumsal.jpg",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
 ];
 
 const teachers = [
@@ -100,47 +122,47 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 1. GALERİ ÖNİZLEME */}
-      <section className="bg-secondary/30 py-20 border-y border-border">
+      {/* BRANŞLARIMIZ BENTO GRID BÖLÜMÜ */}
+      <section id="derslerimiz" className="bg-secondary/20 py-28 border-y border-border">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="eyebrow text-gold">Atmosferimiz</p>
-            <h2 className="mt-2 text-3xl md:text-4xl font-serif">Akademimizden Kareler</h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
+            <div>
+              <p className="eyebrow text-gold">Branşlarımız</p>
+              <h2 className="mt-2 text-3xl md:text-5xl lg:text-6xl font-serif">
+                Her tutkuya bir sahne. <span className="text-muted-foreground font-sans text-xl md:text-2xl font-normal block sm:inline mt-2 sm:mt-0 sm:ml-4">Klasik baleden K-Pop'a...</span>
+              </h2>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { title: "Müzik Stüdyosu", img: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop" },
-              { title: "Piyano Tuşları", img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=2070&auto=format&fit=crop" },
-              { title: "Akustik Gitar", img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=2070&auto=format&fit=crop" },
-              { title: "Keman Performansı", img: "/keman-galeri.jpg" },
-            ].map((item, idx) => (
-              <div key={idx} className="overflow-hidden rounded-xl border border-border group relative h-72 shadow-md">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
+            {branches.map((branch, idx) => (
+              <Link
+                key={idx}
+                to={branch.path}
+                className={`group relative overflow-hidden rounded-2xl shadow-lg border border-border/50 block ${branch.span}`}
+              >
                 <img
-                  src={item.img}
-                  alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src={branch.img}
+                  alt={branch.title}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-                  <span className="text-primary-foreground font-serif text-lg">{item.title}</span>
+                <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent" />
+                
+                <div className="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between">
+                  <div>
+                    <h3 className="text-white font-serif text-2xl md:text-3xl group-hover:text-gold transition-colors">
+                      {branch.title}
+                    </h3>
+                    <p className="text-white/90 text-sm mt-1 font-sans">
+                      {branch.subtitle}
+                    </p>
+                  </div>
+                  <div className="h-10 w-10 shrink-0 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white border border-white/20 transition-all duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:border-gold">
+                    <ArrowUpRight className="h-5 w-5" />
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-      <section id="derslerimiz" className="bg-primary py-28 text-primary-foreground">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="eyebrow">Derslerimiz</p>
-          <h2 className="mt-4 text-3xl md:text-5xl lg:text-7xl">Size uygun enstrümanı seçin.</h2>
-          <div className="mt-16 grid gap-px bg-primary-foreground/10 md:grid-cols-3">
-            {programs.map((p) => (
-              <div key={p.n} className="group bg-primary p-10 transition-colors hover:bg-navy-deep">
-                <span className="font-serif text-gold">{p.n}</span>
-                <h3 className="mt-6 text-3xl group-hover:text-gold">{p.t}</h3>
-                <p className="mt-3 text-sm text-primary-foreground/70">{p.d}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

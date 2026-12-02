@@ -1,7 +1,29 @@
-import heroPiano from "../assets/hero-piano.jpg";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Testimonials } from "../components/testimonials";
 import { ContactSection } from "../components/contact-section";
 import { Link } from "react-router-dom";
+const heroSlides = [
+  {
+    image: "/home-keman.jpg",
+    title: "Müziğin Akademik Yolculuğu",
+    highlight: "Kemanla Başlıyor",
+    subtitle: "Zengin anlatım gücüyle yaylılar ve profesyonel eğitmen kadromuzla yeteneklerinizi sanata dönüştürüyoruz.",
+  },
+  {
+    image: "/home-piyano.jpg",
+    title: "Müziğin Akademik Yolculuğu",
+    highlight: "Piyanoyla Şekilleniyor",
+    subtitle: "Klasikten caza, sağlam teknik ve kişiye özel enstrüman eğitimleriyle sanatın merkezindesiniz.",
+  },
+  {
+    image: "/home-vokal.jpg",
+    title: "Müziğin Akademik Yolculuğu",
+    highlight: "Vokalle Yükseliyor",
+    subtitle: "Doğru nefes, vokal teknikleri ve sahne disipliniyle sesinizi profesyonel bir enstrümana dönüştürün.",
+  },
+];
+
 import { ArrowUpRight } from "lucide-react";
 
 const allCourses = [
@@ -113,48 +135,112 @@ const teachers = [
 ];
 
 export default function Home() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
   return (
     <div className="bg-background text-foreground">
       <section
         id="anasayfa"
-        className="relative -mt-20 flex min-h-[100svh] md:min-h-screen w-full flex-col justify-center overflow-hidden bg-navy-deep pt-20"
+        className="h-screen w-full relative overflow-hidden flex items-center justify-center bg-navy-deep"
       >
-        <img 
-          src="/home-keman.jpg" 
-          alt="Ana Sayfa Keman" 
-          width={1536}
-          height={1024}
-          fetchPriority="high"
-          className="absolute inset-0 z-0 h-full w-full object-cover" 
-        />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="absolute inset-0 bg-navy-deep/60 md:bg-transparent" />
-        <div className="absolute inset-0 bg-linear-to-b from-navy-deep/70 via-transparent to-navy-deep md:bg-linear-to-t md:from-navy-deep/55 md:via-transparent md:to-transparent" />
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={currentSlide}
+            src={heroSlides[currentSlide].image}
+            alt="Hero Slider Görseli"
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 1.2, ease: "easeInOut" }}
+            className="absolute inset-0 h-full w-full object-cover z-0"
+          />
+        </AnimatePresence>
 
-        <div className="relative mx-auto w-full max-w-6xl px-6 py-16 text-primary-foreground md:py-24">
-          <p className="eyebrow">A.B. Müzik Akademisi · Sanatın Merkezi</p>
-          <h1 className="mt-6 max-w-4xl text-4xl md:text-7xl lg:text-8xl leading-[1.06]">
-            Müziğin <em className="text-gold">Akademik Yolculuğu</em>
-            <br />
-            Bizimle Başlıyor
-          </h1>
-          <p className="mt-7 max-w-lg text-lg leading-relaxed text-primary-foreground/80">
-            Profesyonel eğitmen kadromuz, konservatuvara hazırlık disiplini ve kişiye özel enstrüman
-            eğitimleriyle yeteneklerinizi sanata dönüştürüyoruz.
-          </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a
-              href="#iletisim"
-              className="bg-gold px-9 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft sm:w-auto"
+        {/* Siyah Overlay */}
+        <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-navy-deep/40 z-10 pointer-events-none" />
+
+        {/* İçerik (Z-20) */}
+        <div className="relative z-20 mx-auto w-full max-w-6xl px-6 text-primary-foreground">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              Ön Görüşme Talebi
-            </a>
-            <a
-              href="#iletisim"
-              className="border border-primary-foreground/40 px-9 py-4 text-center text-sm uppercase tracking-[0.16em] transition-colors duration-300 hover:border-gold hover:text-gold sm:w-auto"
+              <p className="eyebrow text-gold">A.B. Müzik Akademisi · Sanatın Merkezi</p>
+              <h1 className="mt-6 max-w-4xl text-4xl md:text-7xl lg:text-8xl leading-[1.06]">
+                {heroSlides[currentSlide].title}
+                <br />
+                <em className="text-gold">{heroSlides[currentSlide].highlight}</em>
+              </h1>
+              <p className="mt-7 max-w-lg text-lg leading-relaxed text-primary-foreground/90">
+                {heroSlides[currentSlide].subtitle}
+              </p>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <a
+                  href="#iletisim"
+                  className="bg-gold px-9 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft sm:w-auto"
+                >
+                  Ön Görüşme Talebi
+                </a>
+                <a
+                  href="#iletisim"
+                  className="border border-primary-foreground/40 bg-black/20 backdrop-blur-sm px-9 py-4 text-center text-sm uppercase tracking-[0.16em] transition-colors duration-300 hover:border-gold hover:text-gold sm:w-auto"
+                >
+                  Dersler Hakkında Bilgi Al
+                </a>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Slider Kontrolleri / Göstergeler (Z-20) */}
+        <div className="absolute bottom-10 left-6 right-6 z-20 mx-auto max-w-6xl flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {heroSlides.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentSlide(idx)}
+                className={`h-2 transition-all duration-300 rounded-full ${
+                  currentSlide === idx ? "w-10 bg-gold" : "w-2 bg-white/50 hover:bg-white"
+                }`}
+                aria-label={`Slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={prevSlide}
+              className="h-10 w-10 rounded-full border border-white/20 bg-black/30 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold hover:text-navy-deep hover:border-gold transition-all"
+              aria-label="Önceki Slide"
             >
-              Dersler Hakkında Bilgi Al
-            </a>
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              onClick={nextSlide}
+              className="h-10 w-10 rounded-full border border-white/20 bg-black/30 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold hover:text-navy-deep hover:border-gold transition-all"
+              aria-label="Sonraki Slide"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
           </div>
         </div>
       </section>

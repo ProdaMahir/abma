@@ -4,41 +4,104 @@ import { ContactSection } from "../components/contact-section";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
-const branches = [
+const allCourses = [
   {
-    title: "Klasik Bale",
-    subtitle: "Zarafetin ve disiplinin temeli",
-    path: "/dersler/bale",
-    img: "/bale.jpg",
-    span: "col-span-1 md:col-span-1 md:row-span-2",
-  },
-  {
-    title: "Yetişkin Bale",
-    subtitle: "Her yaşta bedeninizi ve ruhunuzu esnetin",
-    path: "/dersler/yetiskin-bale",
-    img: "/yetiskin-bale.jpg",
-    span: "col-span-1 md:col-span-1 row-span-1",
-  },
-  {
-    title: "Müzik",
-    subtitle: "Enstrüman ve vokal eğitimleri",
+    title: "Piyano",
+    subtitle: "Klasikten caza, sağlam teknik",
     path: "/dersler/piyano",
-    img: "/muzik.jpg",
+    img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-2 row-span-2",
+  },
+  {
+    title: "Keman",
+    subtitle: "Zengin anlatım gücüyle yaylılar",
+    path: "/dersler/keman",
+    img: "/keman-galeri.jpg",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
-    title: "Modern Dans & K-Pop",
-    subtitle: "Ritim ve enerjinin buluşma noktası",
-    path: "/dersler/dans",
-    img: "/dans.jpg",
+    title: "Viyolonsel",
+    subtitle: "Derin ve büyüleyici tonlar",
+    path: "/dersler/viyolonsel",
+    img: "https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?q=80&w=800&auto=format&fit=crop",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
-    title: "Kurumsal Atölyeler",
-    subtitle: "Sanatla güçlenen ekipler",
-    path: "/dersler/kurumsal",
-    img: "/kurumsal.jpg",
+    title: "Konservatuvara Hazırlık",
+    subtitle: "Akademik ve profesyonel disiplin",
+    path: "/dersler/konservatuvar",
+    img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-2",
+  },
+  {
+    title: "Şan",
+    subtitle: "Doğru nefes ve vokal teknikleri",
+    path: "/dersler/san",
+    img: "https://images.unsplash.com/photo-1516280440502-65f536af50f6?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-2 row-span-1",
+  },
+  {
+    title: "Solfej",
+    subtitle: "Müzikal okuryazarlık ve kulak eğitimi",
+    path: "/dersler/solfej",
+    img: "https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800&auto=format&fit=crop",
     span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Gitar",
+    subtitle: "Klasik, akustik ve elektro",
+    path: "/dersler/gitar",
+    img: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Ritim",
+    subtitle: "Perküsyon ve vuruş disiplini",
+    path: "/dersler/ritim",
+    img: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Flüt",
+    subtitle: "Nefeslilerin zarif sesi",
+    path: "/dersler/flut",
+    img: "/flut-banner.jpg",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Klarnet",
+    subtitle: "Yumuşak ve koyu tınılar",
+    path: "/dersler/klarnet",
+    img: "https://images.unsplash.com/photo-1595069906974-f9ae70c64eb7?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Saksafon",
+    subtitle: "Caz ve blues ruhu",
+    path: "/dersler/saksafon",
+    img: "https://images.unsplash.com/photo-1522881450255-70fff49af6f0?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Trombon",
+    subtitle: "Bakır nefeslilerin gücü",
+    path: "/dersler/trombon",
+    img: "https://images.unsplash.com/photo-1573871664510-44e266a4ff5a?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "Akordiyon",
+    subtitle: "Geleneksel ve modern ezgiler",
+    path: "/dersler/akordiyon",
+    img: "https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-1 row-span-1",
+  },
+  {
+    title: "DJ Eğitimi",
+    subtitle: "Modern prodüksiyon ve miks",
+    path: "/dersler/dj",
+    img: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1 md:col-span-2 row-span-1",
   },
 ];
 
@@ -122,28 +185,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BRANŞLARIMIZ BENTO GRID BÖLÜMÜ */}
-      <section id="derslerimiz" className="bg-secondary/20 py-28 border-y border-border">
+      {/* DERSLERİMİZ BENTO GRID BÖLÜMÜ */}
+      <section id="derslerimiz" className="bg-background py-28 border-y border-border">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <div>
-              <p className="eyebrow text-gold">Branşlarımız</p>
+              <p className="eyebrow text-gold">Derslerimiz</p>
               <h2 className="mt-2 text-3xl md:text-5xl lg:text-6xl font-serif">
-                Her tutkuya bir sahne. <span className="text-muted-foreground font-sans text-xl md:text-2xl font-normal block sm:inline mt-2 sm:mt-0 sm:ml-4">Klasik baleden K-Pop'a...</span>
+                Size uygun enstrümanı seçin. <span className="text-muted-foreground font-sans text-xl md:text-2xl font-normal block sm:inline mt-2 sm:mt-0 sm:ml-4">Akademik disiplinle kişiye özel eğitim...</span>
               </h2>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
-            {branches.map((branch, idx) => (
+            {allCourses.map((course, idx) => (
               <Link
                 key={idx}
-                to={branch.path}
-                className={`group relative overflow-hidden rounded-2xl shadow-lg border border-border/50 block ${branch.span}`}
+                to={course.path}
+                className={`group relative overflow-hidden rounded-2xl shadow-lg border border-border/50 block transition-transform duration-300 hover:scale-[1.02] ${course.span}`}
               >
                 <img
-                  src={branch.img}
-                  alt={branch.title}
+                  src={course.img}
+                  alt={course.title}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/30" />
@@ -152,10 +215,10 @@ export default function Home() {
                 <div className="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between">
                   <div>
                     <h3 className="text-white font-serif text-2xl md:text-3xl group-hover:text-gold transition-colors">
-                      {branch.title}
+                      {course.title}
                     </h3>
                     <p className="text-white/90 text-sm mt-1 font-sans">
-                      {branch.subtitle}
+                      {course.subtitle}
                     </p>
                   </div>
                   <div className="h-10 w-10 shrink-0 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white border border-white/20 transition-all duration-300 group-hover:bg-gold group-hover:text-navy-deep group-hover:border-gold">

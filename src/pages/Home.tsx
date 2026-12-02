@@ -302,7 +302,7 @@ export default function Home() {
                 {course.title === "Viyolonsel" ? (
                   <>
                     <img
-                      src="https://images.unsplash.com/photo-1541689592655-f5f52825a3b8?q=80&w=2070&auto=format&fit=crop"
+                      src="https://images.unsplash.com/photo-1512733596533-7b00ccf8ebaf?q=80&w=2070&auto=format&fit=crop"
                       alt="Viyolonsel"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

@@ -5,7 +5,6 @@ import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
 import Hakkimizda from "./pages/Hakkimizda";
 import Dersler from "./pages/Dersler";
-import Egitmenler from "./pages/Egitmenler";
 import Fotograflar from "./pages/Fotograflar";
 import Videolar from "./pages/Videolar";
 import Iletisim from "./pages/Iletisim";
@@ -23,14 +22,6 @@ import Saksafon from "./pages/Saksafon";
 import Trombon from "./pages/Trombon";
 import Akordiyon from "./pages/Akordiyon";
 import Dj from "./pages/Dj";
-import ArzuAsil from "./pages/ArzuAsil";
-import AtillaBerberoglu from "./pages/AtillaBerberoglu";
-import MertAltin from "./pages/MertAltin";
-import NihanInanOral from "./pages/NihanInanOral";
-import MusaBakir from "./pages/MusaBakir";
-import SuzanKiziklioglu from "./pages/SuzanKiziklioglu";
-import HandanKaraman from "./pages/HandanKaraman";
-import YucelAtacGuney from "./pages/YucelAtacGuney";
 
 export default function App() {
   return (
@@ -43,15 +34,6 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/hakkimizda" element={<Hakkimizda />} />
             <Route path="/dersler" element={<Dersler />} />
-            <Route path="/egitmenler" element={<Egitmenler />} />
-            <Route path="/egitmenler/arzu-asil" element={<ArzuAsil />} />
-            <Route path="/egitmenler/atilla-berberoglu" element={<AtillaBerberoglu />} />
-            <Route path="/egitmenler/mert-altin" element={<MertAltin />} />
-            <Route path="/egitmenler/nihan-inan-oral" element={<NihanInanOral />} />
-            <Route path="/egitmenler/musa-bakir" element={<MusaBakir />} />
-            <Route path="/egitmenler/suzan-kiziklioglu" element={<SuzanKiziklioglu />} />
-            <Route path="/egitmenler/handan-karaman" element={<HandanKaraman />} />
-            <Route path="/egitmenler/yucel-atac-guney" element={<YucelAtacGuney />} />
             <Route path="/fotograflar" element={<Fotograflar />} />
             <Route path="/videolar" element={<Videolar />} />
             <Route path="/iletisim" element={<Iletisim />} />

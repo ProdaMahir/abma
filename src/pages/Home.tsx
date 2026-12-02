@@ -72,21 +72,21 @@ const allCourses = [
     title: "Klarnet",
     subtitle: "Yumuşak ve koyu tınılar",
     path: "/dersler/klarnet",
-    img: "https://images.unsplash.com/photo-1595069906974-f9ae70c64eb7?q=80&w=800&auto=format&fit=crop",
+    img: "/klarnet.jpg",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
     title: "Saksafon",
     subtitle: "Caz ve blues ruhu",
     path: "/dersler/saksafon",
-    img: "https://images.unsplash.com/photo-1522881450255-70fff49af6f0?q=80&w=800&auto=format&fit=crop",
+    img: "/saksafon.jpg",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
     title: "Trombon",
     subtitle: "Bakır nefeslilerin gücü",
     path: "/dersler/trombon",
-    img: "https://images.unsplash.com/photo-1573871664510-44e266a4ff5a?q=80&w=800&auto=format&fit=crop",
+    img: "/trombon.jpg",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
@@ -100,7 +100,7 @@ const allCourses = [
     title: "DJ Eğitimi",
     subtitle: "Modern prodüksiyon ve miks",
     path: "/dersler/dj",
-    img: "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?q=80&w=800&auto=format&fit=crop",
+    img: "/dj.jpg",
     span: "col-span-1 md:col-span-2 row-span-1",
   },
 ];

@@ -134,11 +134,15 @@ const allCourses = [
   },
 ];
 
-const teachers = [
-  { i: "HK", n: "Handan Karaman", r: "Keman & Piyano", b: "Marmara Üniversitesi Güzel Sanatlar mezunu, pedagojik formasyonlu uzman eğitmen.", path: "/egitmenler/handan-karaman", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" },
-  { i: "MA", n: "Mert Altın", r: "DJ & Müzik Prodüksiyon", b: "İstanbul ve Bodrum'un önde gelen mekanlarında resident DJ deneyimi.", path: "/egitmenler/mert-altin", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" },
-  { i: "NO", n: "Nihan İnan Oral", r: "Şan & Vokal", b: "Nazım Hikmet Korosu Genel Direktörü, profesyonel opera sanatçısı.", path: "/egitmenler/nihan-inan-oral", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" },
-  { i: "SK", n: "Süzan Kızıklıoğlu", r: "Şan & Ses Eğitimi", b: "İstanbul Devlet Operası sanatçısı, konservatuvar deneyimli uzman.", path: "/egitmenler/suzan-kiziklioglu", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" },
+const educators = [
+  { i: "HK", n: "Handan Karaman", r: "Keman", b: "Marmara Üniversitesi Güzel Sanatlar mezunu, pedagojik formasyonlu uzman eğitmen.", path: "/egitmenler/handan-karaman" },
+  { i: "MA", n: "Mert Altın", r: "DJ", b: "İstanbul ve Bodrum'un önde gelen mekanlarında resident DJ deneyimi.", path: "/egitmenler/mert-altin" },
+  { i: "NO", n: "Nihan İnan Oral", r: "Şan", b: "Nazım Hikmet Korosu Genel Direktörü, profesyonel opera sanatçısı.", path: "/egitmenler/nihan-inan-oral" },
+  { i: "SK", n: "Süzan Kızıklıoğlu", r: "Şan", b: "İstanbul Devlet Operası sanatçısı, konservatuvar deneyimli uzman.", path: "/egitmenler/suzan-kiziklioglu" },
+  { i: "AA", n: "Arzu Asıl", r: "Piyano", b: "Konservatuvar mezunu, piyano eğitiminde pedagojik uzmanlık.", path: "/egitmenler/arzu-asil" },
+  { i: "AB", n: "Atilla Berberoğlu", r: "Perküsyon", b: "Ritim ve perküsyon alanında sahne ve akademik eğitim tecrübesi.", path: "/egitmenler/atilla-berberoglu" },
+  { i: "MB", n: "Musa Bakır", r: "Gitar", b: "Gitar teknikleri ve armoni alanında profesyonel yaklaşım.", path: "/egitmenler/musa-bakir" },
+  { i: "YAG", n: "Yücel Ataç Güney", r: "Bateri", b: "Bateri ve perküsyon sanatçısı, modern ritim koçu.", path: "/egitmenler/yucel-atac-guney" },
 ];
 
 export default function Home() {
@@ -344,18 +348,20 @@ export default function Home() {
         <h2 className="mt-4 max-w-2xl text-3xl md:text-5xl lg:text-7xl">
           Sahne deneyimini pedagojiyle buluşturan bir ekip.
         </h2>
-        <div className="mt-16 grid gap-px border border-border bg-border md:grid-cols-2">
-          {teachers.map((t) => (
-            <article key={t.n} className="flex gap-6 bg-background p-8 transition-colors hover:bg-secondary">
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-gold/40 font-serif text-xl text-gold">
-                {t.i}
-              </span>
-              <div>
-                <h3 className="text-2xl">{t.n}</h3>
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">{t.r}</p>
-                <p className="mt-3 text-sm text-muted-foreground">{t.b}</p>
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+          {educators.map((t) => (
+            <Link key={t.n} to={t.path} className="group block h-full">
+              <div className="flex items-center gap-6 rounded-lg border border-border bg-background p-6 transition-all hover:bg-secondary h-full">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-gold text-2xl font-bold text-gold font-serif">
+                  {t.i}
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-primary group-hover:text-gold transition-colors">{t.n}</h3>
+                  <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-gold mb-2">{t.r}</p>
+                  <p className="text-sm text-muted-foreground">{t.b}</p>
+                </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>

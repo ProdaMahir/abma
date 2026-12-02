@@ -101,7 +101,7 @@ const allCourses = [
     title: "Klarnet",
     subtitle: "Yumuşak ve koyu tınılar",
     path: "/dersler/klarnet",
-    img: "https://images.unsplash.com/photo-1573871668526-a0e2d3df2438?q=80&w=800&auto=format&fit=crop",
+    img: "/klarnet.jpg",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {

@@ -6,21 +6,19 @@ export default function Klarnet() {
     <div className="min-h-screen bg-white">
       <SiteNav />
       {/* Hero Bölümü */}
-      <div className="relative -mt-20 flex min-h-[50vh] w-full flex-col items-center justify-center overflow-hidden pt-20">
-        {/* 1. KATMAN: Gerçek ve Kesin Çalışan Klarnet Görseli */}
-        <img 
-          src="https://images.unsplash.com/photo-1651232529463-9465ef1d34d4?q=80&w=2070&auto=format&fit=crop" 
-          alt="Klarnet Eğitimi" 
-          className="absolute inset-0 z-0 h-full w-full object-cover" 
-        />
-        
-        {/* 2. KATMAN: Siyah Yarı Şeffaf Örtü (Yazıların net okunması için) */}
-        <div className="absolute inset-0 z-10 bg-black/60"></div>
-        
-        {/* 3. KATMAN: Yazı İçeriği */}
-        <div className="relative z-20 flex flex-col items-center text-center px-6">
+      <div 
+        className="relative -mt-20 flex min-h-[50vh] w-full flex-col items-center justify-center pt-20"
+        style={{
+          backgroundImage: 'url("/klarnet.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60 z-0"></div>
+        <div className="relative z-10 flex flex-col items-center text-center px-6">
           <span className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Derslerimiz</span>
-          <h1 className="font-serif text-3xl md:text-5xl lg:text-7xl text-white">Klarnet</h1>
+          <h1 className="font-serif text-5xl text-white md:text-7xl">Klarnet</h1>
         </div>
       </div>
 

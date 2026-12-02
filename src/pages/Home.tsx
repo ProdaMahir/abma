@@ -299,15 +299,28 @@ export default function Home() {
                 to={course.path}
                 className={`group relative overflow-hidden rounded-2xl shadow-lg border border-border/50 block transition-transform duration-300 hover:scale-[1.02] ${course.span}`}
               >
-                <img
-                  src={course.img}
-                  alt={course.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/30" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent" />
+                {course.title === "Viyolonsel" ? (
+                  <>
+                    <img
+                      src="https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?q=80&w=2070&auto=format&fit=crop"
+                      alt="Viyolonsel"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/50 z-10" />
+                  </>
+                ) : (
+                  <>
+                    <img
+                      src={course.img}
+                      alt={course.title}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/30" />
+                  </>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent z-10 pointer-events-none" />
                 
-                <div className="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between">
+                <div className="absolute bottom-0 left-0 right-0 p-8 flex items-end justify-between z-20">
                   <div>
                     <h3 className="text-white font-serif text-2xl md:text-3xl group-hover:text-gold transition-colors">
                       {course.title}

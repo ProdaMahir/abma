@@ -101,7 +101,7 @@ const allCourses = [
     title: "Klarnet",
     subtitle: "Yumuşak ve koyu tınılar",
     path: "/dersler/klarnet",
-    img: "/klarnet.jpg",
+    img: "https://images.unsplash.com/photo-1573871668526-a0e2d3df2438?q=80&w=800&auto=format&fit=crop",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {
@@ -122,7 +122,7 @@ const allCourses = [
     title: "Akordiyon",
     subtitle: "Geleneksel ve modern ezgiler",
     path: "/dersler/akordiyon",
-    img: "https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=800&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1563485572084-eb7405aa3b5a?q=80&w=800&auto=format&fit=crop",
     span: "col-span-1 md:col-span-1 row-span-1",
   },
   {

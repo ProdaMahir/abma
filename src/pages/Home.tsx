@@ -3,7 +3,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Testimonials } from "../components/testimonials";
 import { ContactSection } from "../components/contact-section";
 import { Link } from "react-router-dom";
-const heroSlides = [
+interface HeroSlide {
+  image: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+}
+
+const heroSlides: HeroSlide[] = [
   {
     image: "/home-keman.jpg",
     title: "Müziğin Akademik Yolculuğu",
@@ -24,7 +31,7 @@ const heroSlides = [
   },
 ];
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const allCourses = [
   {
@@ -59,7 +66,7 @@ const allCourses = [
     title: "Şan",
     subtitle: "Doğru nefes ve vokal teknikleri",
     path: "/dersler/san",
-    img: "https://images.unsplash.com/photo-1516280440502-65f536af50f6?q=80&w=800&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1526478806334-5fd488fcaabc?q=80&w=800&auto=format&fit=crop",
     span: "col-span-1 md:col-span-2 row-span-1",
   },
   {
@@ -136,6 +143,7 @@ const teachers = [
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const currentSlideData = heroSlides[currentSlide] ?? heroSlides[0]!;
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -161,7 +169,7 @@ export default function Home() {
         <AnimatePresence mode="wait">
           <motion.img
             key={currentSlide}
-            src={heroSlides[currentSlide].image}
+            src={currentSlideData.image}
             alt="Hero Slider Görseli"
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -176,7 +184,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-navy-deep/40 z-10 pointer-events-none" />
 
         {/* İçerik (Z-20) */}
-        <div className="relative z-20 mx-auto w-full max-w-6xl px-6 text-primary-foreground">
+        <div className="relative z-20 mx-auto w-full max-w-5xl px-6 text-primary-foreground flex flex-col items-center justify-center text-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
@@ -184,17 +192,18 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
+              className="flex flex-col items-center"
             >
               <p className="eyebrow text-gold">A.B. Müzik Akademisi · Sanatın Merkezi</p>
-              <h1 className="mt-6 max-w-4xl text-4xl md:text-7xl lg:text-8xl leading-[1.06]">
-                {heroSlides[currentSlide].title}
+              <h1 className="mt-6 max-w-4xl text-4xl md:text-6xl lg:text-7xl font-serif font-medium leading-[1.1]">
+                {currentSlideData.title}
                 <br />
-                <em className="text-gold">{heroSlides[currentSlide].highlight}</em>
+                <em className="text-gold font-normal italic">{currentSlideData.highlight}</em>
               </h1>
-              <p className="mt-7 max-w-lg text-lg leading-relaxed text-primary-foreground/90">
-                {heroSlides[currentSlide].subtitle}
+              <p className="mt-7 max-w-2xl mx-auto text-lg leading-snug text-primary-foreground/90 font-sans">
+                {currentSlideData.subtitle}
               </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center justify-center">
                 <a
                   href="#iletisim"
                   className="bg-gold px-9 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft sm:w-auto"

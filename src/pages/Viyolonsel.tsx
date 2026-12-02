@@ -6,24 +6,20 @@ export default function Viyolonsel() {
     <div className="bg-background text-foreground">
       <SiteNav />
       {/* Hero */}
-      <div className="relative -mt-20 flex min-h-[50vh] w-full flex-col items-center justify-center overflow-hidden pt-20">
-        
-        {/* 1. KATMAN: Kesin Çalışan Arka Plan Görseli (z-0) */}
-        <img 
-          src="https://images.unsplash.com/photo-1512733596533-7b00ccf8ebaf?q=80&w=2070&auto=format&fit=crop" 
-          alt="Viyolonsel" 
-          className="absolute inset-0 z-0 h-full w-full object-cover" 
-        />
-        
-        {/* 2. KATMAN: Siyah Yarı Şeffaf Örtü (z-10) */}
-        <div className="absolute inset-0 z-10 bg-black/60"></div>
-        
-        {/* 3. KATMAN: Yazı İçeriği (z-20) */}
-        <div className="relative z-20 flex flex-col items-center text-center px-6">
+      <div 
+        className="relative -mt-20 flex min-h-[50vh] w-full flex-col items-center justify-center pt-20"
+        style={{
+          backgroundImage: 'url("/chello-banner.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60 z-0"></div>
+        <div className="relative z-10 flex flex-col items-center text-center px-6">
           <span className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Derslerimiz</span>
-          <h1 className="font-serif text-3xl md:text-5xl lg:text-7xl text-white">Viyolonsel</h1>
+          <h1 className="font-serif text-5xl text-white md:text-7xl">Viyolonsel</h1>
         </div>
-        
       </div>
 
       {/* Content */}

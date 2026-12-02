@@ -5,7 +5,6 @@ const links = [
   { href: "/", label: "Ana Sayfa" },
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/dersler", label: "Derslerimiz" },
-  { href: "/egitmenler", label: "Eğitmenlerimiz" },
   { href: "/fotograflar", label: "Fotoğraflar" },
   { href: "/videolar", label: "Videolar" },
   { href: "/iletisim", label: "İletişim" },

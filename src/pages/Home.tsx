@@ -134,16 +134,7 @@ const allCourses = [
   },
 ];
 
-const educators = [
-  { i: "HK", n: "Handan Karaman", r: "Keman", b: "Marmara Üniversitesi Güzel Sanatlar mezunu, pedagojik formasyonlu uzman eğitmen.", path: "/egitmenler/handan-karaman" },
-  { i: "MA", n: "Mert Altın", r: "DJ", b: "İstanbul ve Bodrum'un önde gelen mekanlarında resident DJ deneyimi.", path: "/egitmenler/mert-altin" },
-  { i: "NO", n: "Nihan İnan Oral", r: "Şan", b: "Nazım Hikmet Korosu Genel Direktörü, profesyonel opera sanatçısı.", path: "/egitmenler/nihan-inan-oral" },
-  { i: "SK", n: "Süzan Kızıklıoğlu", r: "Şan", b: "İstanbul Devlet Operası sanatçısı, konservatuvar deneyimli uzman.", path: "/egitmenler/suzan-kiziklioglu" },
-  { i: "AA", n: "Arzu Asıl", r: "Piyano", b: "Konservatuvar mezunu, piyano eğitiminde pedagojik uzmanlık.", path: "/egitmenler/arzu-asil" },
-  { i: "AB", n: "Atilla Berberoğlu", r: "Perküsyon", b: "Ritim ve perküsyon alanında sahne ve akademik eğitim tecrübesi.", path: "/egitmenler/atilla-berberoglu" },
-  { i: "MB", n: "Musa Bakır", r: "Gitar", b: "Gitar teknikleri ve armoni alanında profesyonel yaklaşım.", path: "/egitmenler/musa-bakir" },
-  { i: "YAG", n: "Yücel Ataç Güney", r: "Bateri", b: "Bateri ve perküsyon sanatçısı, modern ritim koçu.", path: "/egitmenler/yucel-atac-guney" },
-];
+
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -166,9 +157,10 @@ export default function Home() {
 
   return (
     <div className="bg-background text-foreground">
+
       <section
         id="anasayfa"
-        className="h-screen w-full relative overflow-hidden flex items-center justify-center bg-navy-deep"
+        className="h-screen w-full relative overflow-hidden flex items-end justify-start bg-navy-deep pb-24 md:pb-28 lg:pb-32 px-6 md:px-16 lg:px-24"
       >
         <AnimatePresence mode="wait">
           <motion.img
@@ -183,12 +175,12 @@ export default function Home() {
           />
         </AnimatePresence>
 
-        {/* Siyah Overlay */}
-        <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-navy-deep/40 z-10 pointer-events-none" />
+        {/* Daha şeffaf ve zarif overlay */}
+        <div className="absolute inset-0 bg-black/30 z-10 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 via-transparent to-navy-deep/20 z-10 pointer-events-none" />
 
-        {/* İçerik (Z-20) */}
-        <div className="relative z-20 mx-auto w-full max-w-5xl px-6 text-primary-foreground flex flex-col items-center justify-center text-center">
+        {/* Sol alt / sol orta zarif konumlandırma */}
+        <div className="relative z-20 w-full max-w-3xl text-primary-foreground flex flex-col items-start justify-end text-left">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
@@ -196,29 +188,29 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-start"
             >
-              <p className="eyebrow text-gold">A.B. Müzik Akademisi · Sanatın Merkezi</p>
-              <h1 className="mt-6 max-w-4xl text-4xl md:text-6xl lg:text-7xl font-serif font-medium leading-[1.1]">
+              <p className="eyebrow text-gold tracking-[0.25em] font-light">A.B. Müzik Akademisi · Sanatın Merkezi</p>
+              <h1 className="mt-4 max-w-3xl text-3xl md:text-5xl lg:text-6xl font-serif font-light leading-[1.15]">
                 {currentSlideData.title}
                 <br />
                 <em className="text-gold font-normal italic">{currentSlideData.highlight}</em>
               </h1>
-              <p className="mt-7 max-w-2xl mx-auto text-lg leading-snug text-primary-foreground/90 font-sans">
+              <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-primary-foreground/85 font-light">
                 {currentSlideData.subtitle}
               </p>
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center justify-center">
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a
                   href="#iletisim"
-                  className="bg-gold px-9 py-4 text-center text-sm font-semibold uppercase tracking-[0.16em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft sm:w-auto"
+                  className="bg-gold px-8 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-deep shadow-elegant transition-colors duration-300 hover:bg-gold-soft"
                 >
                   Ön Görüşme Talebi
                 </a>
                 <a
-                  href="#iletisim"
-                  className="border border-primary-foreground/40 bg-black/20 backdrop-blur-sm px-9 py-4 text-center text-sm uppercase tracking-[0.16em] transition-colors duration-300 hover:border-gold hover:text-gold sm:w-auto"
+                  href="#derslerimiz"
+                  className="border border-primary-foreground/30 bg-black/10 backdrop-blur-sm px-8 py-3.5 text-center text-xs uppercase tracking-[0.2em] transition-colors duration-300 hover:border-gold hover:text-gold"
                 >
-                  Dersler Hakkında Bilgi Al
+                  Derslerimizi İnceleyin
                 </a>
               </div>
             </motion.div>
@@ -226,14 +218,14 @@ export default function Home() {
         </div>
 
         {/* Slider Kontrolleri / Göstergeler (Z-20) */}
-        <div className="absolute bottom-10 left-6 right-6 z-20 mx-auto max-w-6xl flex items-center justify-between">
+        <div className="absolute bottom-6 left-6 right-6 z-20 mx-auto max-w-7xl flex items-center justify-between px-6">
           <div className="flex items-center gap-3">
             {heroSlides.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentSlide(idx)}
-                className={`h-2 transition-all duration-300 rounded-full ${
-                  currentSlide === idx ? "w-10 bg-gold" : "w-2 bg-white/50 hover:bg-white"
+                className={`h-1.5 transition-all duration-300 rounded-full ${
+                  currentSlide === idx ? "w-8 bg-gold" : "w-2 bg-white/40 hover:bg-white"
                 }`}
                 aria-label={`Slide ${idx + 1}`}
               />
@@ -242,17 +234,17 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button
               onClick={prevSlide}
-              className="h-10 w-10 rounded-full border border-white/20 bg-black/30 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold hover:text-navy-deep hover:border-gold transition-all"
+              className="h-9 w-9 rounded-full border border-white/20 bg-black/25 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold hover:text-navy-deep hover:border-gold transition-all"
               aria-label="Önceki Slide"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={nextSlide}
-              className="h-10 w-10 rounded-full border border-white/20 bg-black/30 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold hover:text-navy-deep hover:border-gold transition-all"
+              className="h-9 w-9 rounded-full border border-white/20 bg-black/25 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold hover:text-navy-deep hover:border-gold transition-all"
               aria-label="Sonraki Slide"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -343,28 +335,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="egitmenlerimiz" className="mx-auto max-w-6xl px-6 py-28">
-        <p className="eyebrow">Eğitmenlerimiz</p>
-        <h2 className="mt-4 max-w-2xl text-3xl md:text-5xl lg:text-7xl">
-          Sahne deneyimini pedagojiyle buluşturan bir ekip.
-        </h2>
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-          {educators.map((t) => (
-            <Link key={t.n} to={t.path} className="group block h-full">
-              <div className="flex items-center gap-6 rounded-lg border border-border bg-background p-6 transition-all hover:bg-secondary h-full">
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-gold text-2xl font-bold text-gold font-serif">
-                  {t.i}
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-primary group-hover:text-gold transition-colors">{t.n}</h3>
-                  <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-gold mb-2">{t.r}</p>
-                  <p className="text-sm text-muted-foreground">{t.b}</p>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+
 
       <Testimonials />
       <ContactSection />
